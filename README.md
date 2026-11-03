@@ -4,6 +4,14 @@
 
 ## 运行
 
+### 直接用 exe（推荐）
+
+`dist\小豆泥桌宠.exe` 是打包好的单个文件，素材都在里面。复制到任何一台 Windows 电脑上双击就能用，不需要装 Python。
+
+第一次启动要解压，会慢几秒。exe 没有数字签名，Windows 可能弹出「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」即可。
+
+### 用 Python 运行
+
 需要 Python 3 和 Pillow：
 
 ```bash
@@ -16,7 +24,17 @@ pip install pillow
 python desktop_pet.py
 ```
 
-想让它开机自动启动：按 `Win + R`，输入 `shell:startup` 打开启动文件夹，把 `启动桌宠.bat` 的快捷方式放进去。
+想让它开机自动启动：按 `Win + R`，输入 `shell:startup` 打开启动文件夹，把 `小豆泥桌宠.exe`（或 `启动桌宠.bat`）的快捷方式放进去。
+
+### 重新打包 exe
+
+改了代码或素材后，需要重新打包：
+
+```bash
+pip install pyinstaller
+```
+
+然后双击 `tools\build_exe.bat`，新的 exe 会输出到 `dist\小豆泥桌宠.exe`。打包过程中生成的 `build\` 文件夹和 `小豆泥桌宠.spec` 都是临时文件，可以删掉。
 
 ## 互动
 
@@ -51,7 +69,10 @@ python desktop_pet.py
 frames/                  切好的透明背景 PNG 帧
 desktop_pet.py           桌宠主程序（tkinter）
 启动桌宠.bat              无窗口启动脚本
+icon.ico                 exe 图标
+dist/小豆泥桌宠.exe        打包好的单文件程序
 tools/extract_frames.py  切图脚本
+tools/build_exe.bat      打包脚本
 ```
 
 ## 更换素材

@@ -17,7 +17,8 @@ import tkinter as tk
 
 from PIL import Image, ImageTk
 
-ROOT = os.path.dirname(os.path.abspath(sys.argv[0]))
+# 打包成 exe 后素材解压在 sys._MEIPASS 里
+ROOT = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 FRAMES_DIR = os.path.join(ROOT, "frames")
 KEY_COLOR = "#ff00fe"  # 透明色键
 
